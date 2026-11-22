@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Anubhuti Society App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#0f5f58;--brand2:#14857a;--brandSoft:#e3f3f1;--ink:#14201f;--muted:#5f6f6d;--line:#e3e8e7;
+  --bg:#f3f6f5;--card:#fff;--amber:#b7791f;--amberSoft:#fdf3e1;--red:#c0392b;--redSoft:#fdecea;
+  --green:#1e8449;--greenSoft:#e6f5ec;--blue:#2c5d8f;--blueSoft:#e8f0f9;--r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#dfe6e4;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+#shell{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.08)}
+header.top{background:var(--brand);color:#fff;padding:14px 16px 12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20}
+.logo{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
+.top .t1{font-weight:700;font-size:16px;letter-spacing:-.01em}
+.top .t2{font-size:12px;opacity:.8;margin-top:1px}
+.top .grow{flex:1;min-width:0}
+.iconbtn{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:600;cursor:pointer}
+.modebar{font-size:11.5px;padding:6px 16px;background:var(--amberSoft);color:#7a5212;border-bottom:1px solid #f1e0bf}
+.modebar.live{background:var(--greenSoft);color:#145c33;border-color:#cfe9d9}
+main#main{flex:1;padding:14px 14px 96px}
+nav.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid var(--line);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;border:0;background:none;padding:9px 2px 10px;font-size:11px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;position:relative}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs button.on{color:var(--brand)}
+.badge{position:absolute;top:4px;left:calc(50% + 6px);background:var(--red);color:#fff;border-radius:10px;font-size:10px;padding:1px 5px;font-weight:700}
+h2{font-size:19px;font-weight:700;letter-spacing:-.02em;margin:4px 2px 12px}
+h3{font-size:14px;font-weight:700;margin:18px 2px 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.card{background:var(--card);border-radius:var(--r);padding:14px;border:1px solid var(--line);margin-bottom:10px}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.tiny{font-size:11.5px}
+.b{font-weight:700}
+.mt8{margin-top:8px}.mt12{margin-top:12px}.mt4{margin-top:4px}
+.btn{border:0;border-radius:11px;padding:11px 14px;font-weight:600;font-size:14px;cursor:pointer;background:var(--brand);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:active{transform:scale(.98)}
+.btn.full{width:100%}
+.btn.ghost{background:var(--brandSoft);color:var(--brand)}
+.btn.line{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.red{background:var(--red)}
+.btn.green{background:var(--green)}
+.btn.sm{padding:7px 11px;font-size:12.5px;border-radius:9px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;background:#eef1f0;color:var(--muted);white-space:nowrap}
+.pill.amber{background:var(--amberSoft);color:var(--amber)}
+.pill.green{background:var(--greenSoft);color:var(--green)}
+.pill.red{background:var(--redSoft);color:var(--red)}
+.pill.blue{background:var(--blueSoft);color:var(--blue)}
+.pill.teal{background:var(--brandSoft);color:var(--brand)}
+label.f{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:12px 0 5px}
+.in{width:100%;border:1px solid #cfd8d6;border-radius:11px;padding:11px 12px;font-size:15px;background:#fff;outline:none}
+.in:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(20,133,122,.15)}
+textarea.in{min-height:90px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.stat .n{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.stat .l{font-size:12px;color:var(--muted);font-weight:600}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 13px;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.floor{display:grid;grid-template-columns:52px repeat(var(--fpf),1fr);gap:7px;margin-bottom:7px;align-items:stretch}
+.floor .fl{font-size:11px;color:var(--muted);font-weight:700;display:flex;align-items:center}
+.flat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 4px 8px;text-align:center;cursor:pointer;position:relative;min-height:58px}
+.flat .no{font-weight:800;font-size:16px}
+.flat .nm{font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.flat.vacant{background:#f7f8f8;border-style:dashed}
+.flat.vacant .no{color:#9aa6a4}
+.flat .dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%}
+.dot.amber{background:var(--amber)}.dot.green{background:var(--green)}
+.list .item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.list .item:last-child{border-bottom:0}
+.av{width:38px;height:38px;border-radius:50%;background:var(--brandSoft);color:var(--brand);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.req{border:2px solid var(--amber);background:linear-gradient(180deg,#fffaf0,#fff)}
+.req .big{font-size:18px;font-weight:800}
+.alert{background:var(--red);color:#fff;border-radius:var(--r);padding:12px 14px;margin-bottom:10px;animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.5)}50%{box-shadow:0 0 0 8px rgba(192,57,43,0)}}
+.menu .mi{display:flex;align-items:center;gap:12px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);margin-bottom:8px;cursor:pointer;font-weight:600}
+.menu .mi .ic{width:34px;height:34px;border-radius:10px;background:var(--brandSoft);display:grid;place-items:center;color:var(--brand)}
+.menu .mi .ar{margin-left:auto;color:#a5b0ae}
+.back{background:none;border:0;color:var(--brand);font-weight:700;font-size:14px;margin:0 2px 8px;cursor:pointer;padding:4px 0}
+#modal{position:fixed;inset:0;z-index:100;display:none}
+#modal.open{display:block}
+#modal .bd{position:absolute;inset:0;background:rgba(10,20,19,.45)}
+#modal .sheet{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-radius:20px 20px 0 0;max-height:92vh;overflow:auto;padding:18px 16px 26px;animation:up .2s ease-out}
+@keyframes up{from{transform:translate(-50%,40px);opacity:.4}to{transform:translate(-50%,0);opacity:1}}
+.sheet .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.sheet .hd h4{font-size:17px;font-weight:700}
+.x{border:0;background:#eef1f0;border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:16px}
+#toasts{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:200;width:calc(100% - 24px);max-width:440px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:#14201f;color:#fff;padding:11px 14px;border-radius:12px;font-size:13.5px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.2);animation:up2 .2s}
+.toast.err{background:var(--red)}.toast.ok{background:var(--green)}
+@keyframes up2{from{opacity:0;transform:translateY(-8px)}}
+.thread .msg{padding:10px 12px;border-radius:12px;margin-top:8px;font-size:14px;background:#f1f4f3}
+.thread .msg.admin{background:var(--blueSoft)}
+.thread .who{font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:3px}
+.login{padding:28px 18px}
+.login .hero{text-align:center;margin:18px 0 24px}
+.login .hero .lg{width:70px;height:70px;border-radius:20px;background:var(--brand);margin:0 auto 14px;display:grid;place-items:center}
+.login .hero h1{font-size:23px;font-weight:800;letter-spacing:-.02em}
+.demo-creds{font-size:12.5px;background:#fff;border:1px dashed #c9d3d1;border-radius:12px;padding:12px;margin-top:16px;line-height:1.7}
+.demo-creds code{background:#eef1f0;padding:1px 6px;border-radius:5px;font-size:12px;cursor:pointer}
+.sos{background:var(--red);color:#fff;border:0;border-radius:var(--r);padding:14px;width:100%;font-weight:800;font-size:15px;letter-spacing:.02em;cursor:pointer}
+.mail{border:1px solid #cdd9e6;background:var(--blueSoft);border-radius:12px;padding:12px;font-size:13px;margin-top:12px}
+.otp{font-size:26px;font-weight:800;letter-spacing:.3em;color:var(--blue)}
+.empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:14px}
+.sig{border-left:3px solid var(--green);padding:6px 10px;background:var(--greenSoft);border-radius:0 8px 8px 0;margin-top:6px;font-size:12.5px}
+.credbox{background:#0f1d1c;color:#d7f5ef;border-radius:12px;padding:14px;font-family:ui-monospace,Menlo,monospace;font-size:13.5px;white-space:pre-wrap;margin-top:10px}
+img.docprev{max-width:100%;border-radius:10px;margin-top:8px;border:1px solid var(--line)}
+.spin{width:28px;height:28px;border:3px solid var(--brandSoft);border-top-color:var(--brand);border-radius:50%;animation:sp 1s linear infinite;margin:40px auto 10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="shell">
+  <div id="topwrap"></div>
+  <main id="main"></main>
+  <div id="navwrap"></div>
+</div>
+<div id="modal"><div class="bd" data-act="closeModal"></div><div class="sheet" id="sheet"></div></div>
+<div id="toasts"></div>
+
+<script src="vendor/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+/* ============================================================
+   Anubhuti Society App — prototype
+   Roles: admin / security / member
+   Storage: shared live database when available, else on-device demo store
+   ============================================================ */
+const DEFAULT_CONFIG = {
+  name: 'Anubhuti Apartment',
+  wings: ['A1','A2','A3','A4','A5','A6','A7','A8'],
+  floors: 3, ground: true, flatsPerFloor: 4, requiredSignatures: 1, slaDays: 3
+};
+const COLS = ['users','visitors','complaints','approvals','notices','passes','alerts','removals'];
+const COMPLAINT_CATS = ['Plumbing','Electrical','Lift','Water supply','Cleanliness','Security','Parking','Noise','Common area','Other'];
+const PURPOSES = ['Guest','Delivery','Cab / Taxi','Service / Repair','Domestic help','Courier','Other'];
+const PROJECT_CATS = ['Repair & maintenance','Upgrade','Security','Event','Vendor contract','Other'];
+
+const S = {
+  mode: 'loading', loaded: false, loadNote: '', canWrite: true,
+  config: { ...DEFAULT_CONFIG },
+  data: Object.fromEntries(COLS.map(c => [c, []])),
+  user: null, tab: '', page: '', wing: null,
+  ufilter: 'member', uwing: 'all', cfilter: 'open', vfilter: 'today', afilter: 'pending',
+  seen: new Set(), lastStatus: {}, seenAlerts: new Set(), primed: false, dirty: false
+};
+
+/* ---------- utilities ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now = () => Date.now();
+const uid = () => 'x' + now().toString(36) + Math.random().toString(36).slice(2, 8);
+const U = s => String(s || '').trim().toUpperCase();
+function dur(ms){ const m = Math.floor(ms/6e4), h = Math.floor(m/60), d = Math.floor(h/24);
+  return d ? `${d}d ${h%24}h` : h ? `${h}h ${m%60}m` : `${Math.max(1,m)}m`; }
+function ago(t){ if(!t) return ''; const ms = now()-t; return ms < 45e3 ? 'just now' : dur(ms)+' ago'; }
+function fmt(t){ return t ? new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}) : ''; }
+function fmtDate(t){ return new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}); }
+function today(){ const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); }
+function isToday(t){ return t >= today(); }
+function initials(n){ return String(n||'?').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase(); }
+function genPass(){ const a='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789'; let s=''; for(let i=0;i<8;i++) s+=a[Math.floor(Math.random()*a.length)]; return s; }
+function rupees(n){ n = Number(n||0); return '₹' + n.toLocaleString('en-IN'); }
+function localDateStr(t){ const d=new Date(t||now()); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+async function hash(username, password){
+  const s = `anubhuti|${U(username)}|${password}`;
+  try {
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('');
+  } catch(e) { let h = 5381; for (const ch of s) h = ((h<<5)+h + ch.charCodeAt(0))|0; return 'f'+(h>>>0).toString(16); }
+}
+function toast(msg, type=''){ const t = document.createElement('div'); t.className = 'toast '+type; t.textContent = msg;
+  $('#toasts').appendChild(t); setTimeout(() => t.remove(), 3600); }
+
+let AC = null;
+document.addEventListener('pointerdown', () => { try { AC = AC || new (window.AudioContext||window.webkitAudioContext)(); if (AC.state==='suspended') AC.resume(); } catch(e){} }, {passive:true});
+function beep(times=3){
+  try { if (AC) for (let i=0;i<times;i++){ const o=AC.createOscillator(), g=AC.createGain(), t0=AC.currentTime+i*.28;
+    o.frequency.value = 880; o.connect(g); g.connect(AC.destination);
+    g.gain.setValueAtTime(.0001,t0); g.gain.exponentialRampToValueAtTime(.3,t0+.02); g.gain.exponentialRampToValueAtTime(.0001,t0+.2);
+    o.start(t0); o.stop(t0+.22); } } catch(e){}
+  try { navigator.vibrate && navigator.vibrate([200,100,200]); } catch(e){}
+}
+
+function nativeNotify(title, body){ try { if (window.AndroidBridge) window.AndroidBridge.showAlert(String(title), String(body)); } catch(e){} }
+window.handleBack = function(){
+  if ($('#modal').classList.contains('open')) { if (!modalLocked) closeModal(); return 'true'; }
+  if (S.user && S.page) { S.page = ''; render(); return 'true'; }
+  if (S.user) { const home = { admin:'dash', security:'gate', member:'home' }[S.user.role]; if (S.tab !== home) { S.tab = home; render(); return 'true'; } }
+  return 'false';
+};
+
+/* ---------- society layout ---------- */
+function flatsOf(wing){ const out=[]; const cfg=S.config;
+  for (let f=cfg.floors; f>=(cfg.ground?0:1); f--){ const row=[]; for (let n=1;n<=cfg.flatsPerFloor;n++) row.push({floor:f, no:`${f}${n}`, id:`${wing}-${f}${n}`}); out.push({floor:f,row}); }
+  return out; }
+function allFlatIds(){ return S.config.wings.flatMap(w => flatsOf(w).flatMap(r => r.row.map(x => x.id))); }
+const active = u => u.active !== false;
+function memberOf(flatId){ return S.data.users.find(u => u.role==='member' && active(u) && u.flat===flatId); }
+function userById(id){ return S.data.users.find(u => u.id===id); }
+function nameOf(id){ const u = userById(id); return u ? (u.name || u.username) : (id || 'Unknown'); }
+
+/* ---------- storage backends ---------- */
+const Local = {
+  key: 'anubhuti_society_demo_v1', mem: null,
+  load(){ try { const r = localStorage.getItem(this.key); if (r) return JSON.parse(r); } catch(e){} return null; },
+  save(){ try { localStorage.setItem(this.key, JSON.stringify(this.mem)); } catch(e){} },
+  async init(){
+    this.mem = this.load();
+    if (!this.mem) { this.mem = await demoSeed(); this.save(); }
+    window.addEventListener('storage', e => { if (e.key===this.key && e.newValue) { try { this.mem = JSON.parse(e.newValue); this.emit(); } catch(err){} } });
+    this.emit();
+  },
+  emit(){
+    S.config = { ...DEFAULT_CONFIG, ...(this.mem.config||{}) };
+    for (const c of COLS) S.data[c] = Object.entries(this.mem[c]||{}).map(([id,d]) => ({ id, ...d }));
+    S.loaded = true; onData();
+  },
+  async set(c,id,d){ if (c==='config') this.mem.config = d; else { (this.mem[c] = this.mem[c]||{})[id] = JSON.parse(JSON.stringify(d)); } this.save(); this.emit(); },
+  async update(c,id,p){ const cur = (this.mem[c]||{})[id]; if (!cur) throw new Error('Record not found'); Object.assign(cur, JSON.parse(JSON.stringify(p))); this.save(); this.emit(); },
+  async add(c,d){ const id = uid(); await this.set(c,id,d); return id; },
+  async reset(){ this.mem = await demoSeed(); this.save(); this.emit(); }
+};
+
+const Live = {
+  db: null, got: new Set(),
+  init(db){
+    this.db = db;
+    const timer = setTimeout(() => { if (!S.loaded) { S.loadNote = 'The society data is taking longer than usual to load. It may be out of date.'; S.loaded = true; render(); } }, 10000);
+    const mark = k => { this.got.add(k); if (this.got.has('users') && this.got.has('config') && !S.loaded) { S.loaded = true; clearTimeout(timer); } onData(); };
+    db.doc('config/society').onSnapshot(s => { if(!s.metadata.fromCache||s.exists){ S.config = { ...DEFAULT_CONFIG, ...(s.exists ? s.data() : {}) }; } if(!s.metadata.fromCache) mark('config'); else onData(); },
+      e => { S.loadNote = 'Could not reach the society data ('+e.code+').'; mark('config'); });
+    for (const c of COLS) {
+      let q = this.db.collection(c);
+      if (c==='visitors') q = q.orderBy('createdAt','desc').limit(400);
+      q.onSnapshot(s => { S.data[c] = s.docs.map(d => ({ id: d.id, ...d.data() })); if(!s.metadata.fromCache) mark(c); else onData(); },
+        e => { console.warn(c, e); mark(c); });
+    }
+  },
+  ref(c,id){ return c==='config' ? this.db.doc('config/society') : this.db.collection(c).doc(id); },
+  async set(c,id,d){ await this.ref(c,id).set(d); },
+  async update(c,id,p){ await this.ref(c,id).update(p); },
+  async add(c,d){ const r = this.db.collection(c).doc(); await r.set(d); return r.id; }
+};
+/* ---------- Cloud backend (Supabase) — used by the Android app ---------- */
+const TABLE = { users:'profiles', visitors:'visitors', complaints:'complaints', approvals:'approvals', notices:'notices', passes:'passes', alerts:'alerts', removals:'removals' };
+const camel = k => k.replace(/_([a-z])/g, (_,c) => c.toUpperCase());
+const snake = k => k.replace(/[A-Z]/g, c => '_' + c.toLowerCase());
+const rowIn = r => Object.fromEntries(Object.entries(r).map(([k,v]) => [camel(k), v]));
+const rowOut = o => Object.fromEntries(Object.entries(o).filter(([k]) => k!=='id').map(([k,v]) => [snake(k), v]));
+const cfgIn = r => { const c = rowIn(r); delete c.id; return { ...DEFAULT_CONFIG, ...c }; };
+const emailOf = u => `${String(u).trim().toLowerCase()}@anubhuti-society.app`;
+const Cloud = {
+  sb: null, chan: null, poll: null, timers: {},
+  async init(){
+    const cfg = window.SOCIETY_CLOUD;
+    this.sb = window.supabase.createClient(cfg.url, cfg.key, { auth: { persistSession: true, autoRefreshToken: true } });
+    S.triedRestore = true;
+    try {
+      const { data } = await this.sb.from('society_config').select('*').eq('id',1).maybeSingle();
+      if (data) S.config = cfgIn(data);
+      const { data: { session } } = await this.sb.auth.getSession();
+      if (session) { await this.afterLogin(session.user.id); return; }
+    } catch(e) { S.loadNote = 'Cannot reach the society server. Check your internet connection.'; }
+    S.loaded = true; render();
+  },
+  async afterLogin(uid){
+    await this.loadAll();
+    const me = userById(uid);
+    if (!me || !active(me)) { await this.sb.auth.signOut(); S.data = Object.fromEntries(COLS.map(c => [c, []])); S.loaded = true; render(); toast('This account is not active. Contact the society office.', 'err'); return false; }
+    this.subscribe(); startSession(me); return true;
+  },
+  async load(col){
+    let q = this.sb.from(TABLE[col]).select('*');
+    if (col==='visitors') q = q.order('created_at', { ascending:false }).limit(400);
+    const { data, error } = await q;
+    if (error) { console.warn(col, error.message); return; }
+    S.data[col] = data.map(rowIn);
+  },
+  async loadConfig(){ const { data } = await this.sb.from('society_config').select('*').eq('id',1).maybeSingle(); if (data) S.config = cfgIn(data); },
+  async loadAll(){ await Promise.all([ ...COLS.map(c => this.load(c)), this.loadConfig() ]); S.loaded = true; },
+  subscribe(){
+    if (this.chan) return;
+    const ch = this.sb.channel('society-live');
+    for (const c of COLS) ch.on('postgres_changes', { event:'*', schema:'public', table:TABLE[c] }, () => this.later(c));
+    ch.on('postgres_changes', { event:'*', schema:'public', table:'society_config' }, () => this.later('config'));
+    ch.subscribe(); this.chan = ch;
+    this.poll = setInterval(() => { if (S.user && !document.hidden) this.loadAll().then(onData); }, 15000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && S.user) this.loadAll().then(onData); });
+  },
+  later(c){ clearTimeout(this.timers[c]); this.timers[c] = setTimeout(async () => { if (c==='config') await this.loadConfig(); else await this.load(c); onData(); }, 200); },
+  async stop(){ if (this.chan) { try { await this.sb.removeChannel(this.chan); } catch(e){} this.chan = null; } clearInterval(this.poll); try { await this.sb.auth.signOut(); } catch(e){} },
+  async set(c,id,d){
+    if (c!=='config') throw new Error('Not supported');
+    const { error } = await this.sb.from('society_config').update(rowOut(d)).eq('id',1);
+    if (error) throw new Error(error.message);
+    await this.loadConfig(); onData();
+  },
+  async update(c,id,p){ const { error } = await this.sb.from(TABLE[c]).update(rowOut(p)).eq('id',id); if (error) throw new Error(error.message); await this.load(c); onData(); },
+  async add(c,d){ const { data, error } = await this.sb.from(TABLE[c]).insert(rowOut(d)).select('id').single(); if (error) throw new Error(error.message); await this.load(c); onData(); return data.id; },
+  async fn(name, body){
+    const { data, error } = await this.sb.functions.invoke(name, { body });
+    if (error) { let msg = error.message; try { const j = await error.context.json(); msg = j.error || msg; } catch(e){} throw new Error(msg); }
+    if (data && data.error) throw new Error(data.error);
+    return data;
+  }
+};
+const cloud = () => S.mode === 'cloud';
+let Store = Local;
+
+async function W(fn){
+  try { await fn(); return true; }
+  catch(e){
+    const code = e && e.code;
+    if (code==='invalid_argument' && S.mode==='live') { S.canWrite = false; toast('Not saved: your access to this prototype is view-only. Ask the owner to invite you as an Editor.', 'err'); }
+    else if (code==='quota_exceeded') toast('Storage is full: '+(e.message||''), 'err');
+    else toast('Could not save: '+((e && e.message) || code || 'unknown error'), 'err');
+    render(); return false;
+  }
+}
+
+async function demoSeed(){
+  const t = now(), D = 864e5;
+  const mk = async (u,p,x) => ({ username:u, passHash: await hash(u,p), active:true, mustChange:false, createdAt:t-20*D, createdBy:'ADMIN', ...x });
+  return {
+    config: { ...DEFAULT_CONFIG },
+    users: {
+      'ADMIN': await mk('admin','admin123',{ role:'admin', name:'Society Secretary', email:'secretary@anubhuti.in', phone:'9800000001' }),
+      'GUARD1': await mk('guard1','guard123',{ role:'security', name:'Ramesh – Main Gate', phone:'9800000002' }),
+      'A1-11': await mk('A1-11','member123',{ role:'member', name:'Anil Sharma', phone:'9800000003', email:'anil@example.com', wing:'A1', flat:'A1-11' }),
+      'A2-33': await mk('A2-33','member123',{ role:'member', name:'Priya Iyer', phone:'9800000004', email:'priya@example.com', wing:'A2', flat:'A2-33' }),
+      'A3-21': await mk('A3-21','member123',{ role:'member', name:'Rahul Verma', phone:'9800000005', wing:'A3', flat:'A3-21' })
+    },
+    visitors: {
+      v1: { flat:'A2-33', wing:'A2', name:'Amazon delivery', phone:'9876500011', purpose:'Delivery', people:1, vehicle:'', status:'exited', createdAt:t-D-3600e3, respondedAt:t-D-3500e3, respondedBy:'A2-33', enteredAt:t-D-3400e3, exitedAt:t-D-3000e3, guard:'GUARD1' }
+    },
+    complaints: {
+      c1: { flat:'A1-11', by:'A1-11', category:'Water supply', title:'Low water pressure in kitchen', description:'Since Monday the kitchen tap pressure is very low in the mornings.', status:'open', createdAt:t-2*D, dueAt:t-2*D+3*D, thread:[] },
+      c2: { flat:'A3-21', by:'A3-21', category:'Lift', title:'Lift in A3 stops between floors', description:'Happened twice this week around 9 pm.', status:'in_progress', createdAt:t-4*D, dueAt:t-D, firstReplyAt:t-3*D,
+            thread:[{ by:'ADMIN', role:'admin', text:'Lift vendor has been called. Technician visit scheduled for Saturday.', at:t-3*D }] }
+    },
+    approvals: {
+      p1: { title:'Lift modernisation – Wing A3', category:'Upgrade', description:'Replace controller and door sensors of A3 lift. Quotation from vendor attached.', vendor:'Shree Elevators Pvt Ltd', amount:285000, raisedBy:'ADMIN', createdAt:t-D, status:'pending', signatures:[], docName:'', docData:'' },
+      p2: { title:'CCTV for parking area', category:'Security', description:'8 new cameras covering basement parking.', vendor:'SecureEye Systems', amount:96000, raisedBy:'A1-11', createdAt:t-6*D, status:'approved',
+            signatures:[{ by:'ADMIN', name:'Society Secretary', email:'secretary@anubhuti.in', at:t-5*D, sigId:'3f9a1c27b04d8e61' }], docName:'', docData:'' }
+    },
+    notices: {
+      n1: { title:'Welcome to the Anubhuti society app', body:'This is a prototype. Members can approve visitors, raise complaints, create guest passes and read notices here.', createdAt:t-D, by:'ADMIN', pinned:true },
+      n2: { title:'Water tank cleaning – Sunday', body:'Water supply will be off from 10 AM to 2 PM this Sunday for tank cleaning. Please store water.', createdAt:t-2*D, by:'ADMIN' }
+    },
+    passes: {}, alerts: {}, removals: {}
+  };
+}
+
+/* ---------- data change handling ---------- */
+function onData(){
+  if (S.user) {
+    const fresh = userById(S.user.id);
+    if (!fresh || !active(fresh)) { const was = S.user; logout(true); if (was) toast('Your account is no longer active. Contact the society office.', 'err'); return; }
+    S.user = fresh;
+    detectEvents();
+  } else if (S.loaded && !S.triedRestore) {
+    S.triedRestore = true;
+    let sid = null; try { sid = sessionStorage.getItem('anubhuti_session_'+S.mode); } catch(e){}
+    const u = sid && userById(sid);
+    if (u && active(u)) { startSession(u); return; }
+  }
+  render();
+}
+function detectEvents(){
+  const me = S.user, V = S.data.visitors;
+  if (me.role==='member') {
+    for (const v of V) if (v.flat===me.flat && v.status==='pending' && !S.seen.has(v.id)) {
+      S.seen.add(v.id); if (S.primed) { beep(); toast(`🔔 ${v.name} is at the gate and wants to meet you`); nativeNotify('Visitor at the gate', `${v.name} (${v.purpose}) wants to meet you. Tap to Allow or Deny.`); }
+    }
+  }
+  if (me.role==='security') {
+    for (const v of V) { const prev = S.lastStatus[v.id];
+      if (S.primed && prev==='pending' && (v.status==='allowed' || v.status==='denied')) {
+        beep(v.status==='allowed'?1:2); nativeNotify(`${v.flat}: visitor ${v.status}`, v.name); toast(`${v.flat}: ${v.name} ${v.status==='allowed' ? '✅ ALLOWED' : '⛔ DENIED'}`, v.status==='allowed'?'ok':'err'); }
+      S.lastStatus[v.id] = v.status; }
+  }
+  if (me.role==='security' || me.role==='admin') {
+    for (const a of S.data.alerts) if (a.status==='open' && !S.seenAlerts.has(a.id)) { S.seenAlerts.add(a.id); if (S.primed) { beep(5); toast(`🚨 Emergency from ${a.flat}: ${a.type}`, 'err'); nativeNotify('🚨 Emergency — '+a.flat, a.type+(a.note?': '+a.note:'')); } }
+  }
+  S.primed = true;
+}
+
+/* ---------- session ---------- */
+function startSession(u){
+  S.user = u; S.primed = false; S.seen = new Set(); S.lastStatus = {}; S.seenAlerts = new Set();
+  S.tab = { admin:'dash', security:'gate', member:'home' }[u.role]; S.page = '';
+  S.wing = S.config.wings[0];
+  try { sessionStorage.setItem('anubhuti_session_'+S.mode, u.id); } catch(e){}
+  detectEvents(); render();
+  if (u.mustChange) openChangePassword(true);
+}
+function logout(silent){ if (cloud() && S.user) { Cloud.stop(); S.data = Object.fromEntries(COLS.map(c => [c, []])); } S.user = null; try { sessionStorage.removeItem('anubhuti_session_'+S.mode); } catch(e){} closeModal(); render(); if(!silent) toast('Logged out'); }
+
+/* ---------- icons ---------- */
+const I = {
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  gate:'<path d="M4 21V5l8-3 8 3v16"/><path d="M9 21v-6h6v6"/><path d="M8 9h8"/>',
+  bell:'<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+  users:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/>',
+  chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
+  doc:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',
+  more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
+  megaphone:'<path d="M3 11v2a1 1 0 0 0 1 1h3l7 5V5L7 10H4a1 1 0 0 0-1 1z"/><path d="M18 8a5 5 0 0 1 0 8"/>',
+  key:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="M11 12l9-9M16 7l3 3"/>',
+  ticket:'<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z"/><path d="M13 4v16"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+  log:'<path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/>',
+  sos:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',
+  building:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"/>'
+};
+const ico = (n, sz=22, sw=1.9) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+const LOGO = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I.building}</svg>`;
+
+/* ---------- status helpers ---------- */
+const VS = { pending:['Waiting for member','amber'], allowed:['Allowed – let in','green'], denied:['Denied','red'], entered:['Inside','blue'], exited:['Exited',''], cancelled:['Cancelled',''] };
+const vpill = s => { const [t,c] = VS[s] || [s,'']; return `<span class="pill ${c}">${t}</span>`; };
+function slaInfo(c){
+  if (c.status==='resolved') return `<span class="pill green">Resolved</span>`;
+  if (c.firstReplyAt) return `<span class="pill ${c.firstReplyAt<=c.dueAt?'blue':'amber'}">${c.firstReplyAt<=c.dueAt?'Replied in time':'Replied late'}</span>`;
+  const left = c.dueAt - now();
+  return left > 0 ? `<span class="pill ${left<864e5?'amber':'teal'}">Reply due in ${dur(left)}</span>` : `<span class="pill red">Overdue ${dur(-left)}</span>`;
+}
+const isOverdue = c => c.status!=='resolved' && !c.firstReplyAt && now() > c.dueAt;
+const APS = { pending:['Awaiting signature','amber'], approved:['Approved & signed','green'], rejected:['Rejected','red'] };
+const apill = s => { const [t,c] = APS[s] || [s,'']; return `<span class="pill ${c}">${t}</span>`; };
+const byNew = (a,b) => (b.createdAt||0) - (a.createdAt||0);
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function render(){
+  const a = document.activeElement;
+  if (a && a.closest && a.closest('#main') && /^(INPUT|TEXTAREA)$/.test(a.tagName) && S.user) { S.dirty = true; return; }
+  S.dirty = false;
+  const top = $('#topwrap'), main = $('#main'), nav = $('#navwrap');
+  if (!S.loaded) { top.innerHTML=''; nav.innerHTML=''; main.innerHTML = `<div class="spin"></div><p class="empty">Loading society data…</p>`; return; }
+  if (!S.user) { top.innerHTML = modeBar(); nav.innerHTML=''; if (!$('#loginForm')) main.innerHTML = loginView(); return; }
+  const roleName = { admin:'Admin', security:'Security', member:'Member' }[S.user.role];
+  top.innerHTML = `<header class="top"><div class="logo">${LOGO}</div><div class="grow"><div class="t1">${esc(S.config.name)}</div>
+    <div class="t2">${roleName} · ${esc(S.user.role==='member' ? S.user.flat+' · '+(S.user.name||'') : (S.user.name||S.user.username))}</div></div>
+    <button class="iconbtn" data-act="logout">Logout</button></header>${modeBar()}`;
+  const views = { admin: adminView, security: securityView, member: memberView }[S.user.role];
+  main.innerHTML = (S.loadNote ? `<div class="card small" style="background:var(--amberSoft)">${esc(S.loadNote)}</div>` : '') + views();
+  nav.innerHTML = navBar();
+}
+function modeBar(){
+  if (cloud()) return `<div class="modebar live">● Connected to society server</div>`;
+  if (S.mode==='live') return `<div class="modebar live">● Live prototype — shared society data${S.canWrite?'':' · <b>view-only access</b>'}</div>`;
+  return `<div class="modebar">Demo mode — data stays on this device. Open in 2 browser tabs to test Guard ↔ Member.</div>`;
+}
+function navBar(){
+  const r = S.user.role, D = S.data;
+  const myPending = r==='member' ? D.visitors.filter(v => v.flat===S.user.flat && v.status==='pending').length : 0;
+  const gateActive = D.visitors.filter(v => ['pending','allowed'].includes(v.status)).length;
+  const openC = D.complaints.filter(c => c.status!=='resolved' && !c.firstReplyAt).length;
+  const pendA = D.approvals.filter(p => p.status==='pending').length;
+  const tabs = {
+    member: [['home','Home','home',myPending],['visitors','Visitors','list',0],['complaints','Complaints','chat',0],['more','More','more',0]],
+    security: [['gate','Gate','gate',0],['pending','Requests','bell',gateActive],['log','Log','log',0],['more','More','more',0]],
+    admin: [['dash','Home','home',0],['users','Users','users',0],['complaints','Complaints','chat',openC],['approvals','Approvals','doc',pendA],['more','More','more',0]]
+  }[r];
+  return `<nav class="tabs">${tabs.map(([k,l,ic,b]) => `<button class="${S.tab===k?'on':''}" data-act="tab" data-k="${k}">${ico(ic)}${l}${b?`<span class="badge">${b}</span>`:''}</button>`).join('')}</nav>`;
+}
+
+/* ---------- login ---------- */
+function loginView(){
+  const noUsers = S.data.users.length === 0;
+  return `<div class="login"><div class="hero"><div class="lg">${LOGO.replace(/22/g,'34')}</div><h1>${esc(S.config.name)}</h1>
+    <p class="muted small mt4">Society app · Members · Security · Admin</p></div>
+    <form id="loginForm" data-form="login" class="card" autocomplete="off">
+      <label class="f">Username</label><input class="in" name="username" placeholder="e.g. A2-33" autocapitalize="characters" required>
+      <label class="f">Password</label><input class="in" name="password" type="password" placeholder="Password" required>
+      <button class="btn full mt12" type="submit">Log in</button>
+      <p class="tiny muted mt8">Members log in with their flat number (Wing-Flat). Accounts are created by the society admin.</p>
+    </form>
+    ${noUsers && S.mode==='live' && !cloud() ? `<div class="card small">No accounts exist yet. The first admin account is added directly in the database.</div>` : ''}
+    ${S.mode==='demo' ? `<div class="demo-creds"><b>Demo logins</b> (tap to fill)<br>
+      Admin: <code data-act="fill" data-u="admin" data-p="admin123">admin / admin123</code><br>
+      Security: <code data-act="fill" data-u="guard1" data-p="guard123">guard1 / guard123</code><br>
+      Member: <code data-act="fill" data-u="A2-33" data-p="member123">A2-33 / member123</code><br>
+      <span class="muted">Tip: log in as Security in one tab and as A2-33 in another, then send a visitor to A2 → flat 33.</span>
+      <div class="mt8"><button class="btn sm line" data-act="resetDemo" type="button">Reset demo data</button></div></div>` : ''}
+  </div>`;
+}
+
+/* ============================================================
+   SECURITY
+   ============================================================ */
+function securityView(){
+  return alertsBanner() + ({ gate: secGate, pending: secRequests, log: () => visitorLog(false), more: secMore }[S.tab] || secGate)();
+}
+function secGate(){
+  const w = S.wing || S.config.wings[0];
+  const V = S.data.visitors;
+  return `<div class="row between"><h2>Visitor at gate</h2><button class="btn sm ghost" data-act="verifyPass">${ico('ticket',16)} Guest pass</button></div>
+    <p class="small muted" style="margin:-6px 2px 10px">Choose the wing, then tap the flat the visitor wants to visit.</p>
+    <div class="chips">${S.config.wings.map(x => `<button class="chip ${x===w?'on':''}" data-act="wing" data-w="${x}">Wing ${x}</button>`).join('')}</div>
+    <div style="--fpf:${S.config.flatsPerFloor}">${flatsOf(w).map(({floor,row}) => `<div class="floor"><div class="fl">${floor===0?'Ground':'Floor '+floor}</div>${row.map(f => {
+      const m = memberOf(f.id); const st = V.find(v => v.flat===f.id && (v.status==='pending' || v.status==='allowed'));
+      return `<div class="flat ${m?'':'vacant'}" data-act="flat" data-f="${f.id}">${st?`<span class="dot ${st.status==='pending'?'amber':'green'}"></span>`:''}<div class="no">${f.no}</div><div class="nm">${m ? esc((m.name||'').split(' ').slice(-1)[0]) : 'No account'}</div></div>`;
+    }).join('')}</div>`).join('')}</div>
+    <p class="tiny muted mt8">● amber = waiting for reply &nbsp; ● green = allowed, not yet entered</p>`;
+}
+function visitorCard(v, actions=true){
+  const m = memberOf(v.flat); const waiting = v.status==='pending' ? now()-v.createdAt : 0;
+  let act = '';
+  if (actions) {
+    if (v.status==='pending') act = `<button class="btn sm line" data-act="vCancel" data-id="${v.id}">Cancel</button>`;
+    if (v.status==='allowed') act = `<button class="btn sm green" data-act="vEnter" data-id="${v.id}">Mark entered</button>`;
+    if (v.status==='entered') act = `<button class="btn sm line" data-act="vExit" data-id="${v.id}">Mark exit</button>`;
+    if (v.status==='denied') act = `<button class="btn sm line" data-act="vClose" data-id="${v.id}">Close</button>`;
+  }
+  return `<div class="card"><div class="row between"><div class="b">${esc(v.flat)} · ${esc(v.name)}</div>${vpill(v.status)}</div>
+    <div class="small muted mt4">${esc(v.purpose)}${v.people>1?` · ${v.people} people`:''}${v.vehicle?` · 🚗 ${esc(v.vehicle)}`:''} · 📞 ${esc(v.phone)}${v.preApproved?' · <b>Guest pass</b>':''}</div>
+    <div class="tiny muted mt4">Arrived ${fmt(v.createdAt)}${v.respondedAt?` · replied ${ago(v.respondedAt)}`:''}${v.enteredAt?` · in ${fmt(v.enteredAt)}`:''}${v.exitedAt?` · out ${fmt(v.exitedAt)}`:''}</div>
+    ${waiting>3*6e4 && m ? `<div class="tiny mt8" style="color:var(--amber)">No reply for ${dur(waiting)}. Call the resident: <b>${esc(m.phone||'no phone on file')}</b></div>`:''}
+    ${act?`<div class="row mt8" style="justify-content:flex-end">${act}</div>`:''}</div>`;
+}
+function secRequests(){
+  const V = S.data.visitors.filter(v => ['pending','allowed','entered','denied'].includes(v.status) && !v.closed).sort(byNew);
+  const groups = [['pending','Waiting for member'],['allowed','Allowed – let them in'],['denied','Denied'],['entered','Currently inside']];
+  return `<h2>Gate requests</h2>` + (V.length ? groups.map(([s,l]) => { const g = V.filter(v => v.status===s); return g.length ? `<h3>${l} (${g.length})</h3>${g.map(v=>visitorCard(v)).join('')}` : ''; }).join('') : `<div class="empty">No active visitors. Tap a flat on the Gate tab to start.</div>`);
+}
+function visitorLog(isAdmin){
+  const f = S.vfilter; const w = S.uwing;
+  let V = S.data.visitors.slice().sort(byNew);
+  if (f==='today') V = V.filter(v => isToday(v.createdAt));
+  if (w!=='all') V = V.filter(v => v.wing===w);
+  return `${isAdmin?`<button class="back" data-act="page" data-p="">‹ Back</button>`:''}<h2>Visitor log</h2>
+    <div class="chips">${[['today','Today'],['all','All']].map(([k,l]) => `<button class="chip ${f===k?'on':''}" data-act="set" data-k="vfilter" data-v="${k}">${l}</button>`).join('')}
+    <select class="chip" data-chg="uwing"><option value="all">All wings</option>${S.config.wings.map(x=>`<option ${w===x?'selected':''}>${x}</option>`).join('')}</select></div>
+    <p class="small muted" style="margin:0 2px 8px">${V.length} entries</p>
+    ${V.length ? V.map(v => visitorCard(v, !isAdmin && S.user.role==='security')).join('') : `<div class="empty">No visitors for this filter.</div>`}`;
+}
+function secMore(){
+  if (S.page==='notices') return noticesView(false);
+  if (S.page==='alerts') return alertsView();
+  return `<h2>More</h2><div class="menu">
+    ${menuItem('ticket','Verify guest pass','verifyPass')}
+    ${menuItem('megaphone','Notice board','page','notices')}
+    ${menuItem('sos','Emergency alerts','page','alerts')}
+    ${menuItem('key','Change password','changePw')}</div>`;
+}
+const menuItem = (ic, label, act, p='') => `<div class="mi" data-act="${act}" data-p="${p}"><span class="ic">${ico(ic,18)}</span>${label}<span class="ar">›</span></div>`;
+
+function alertsBanner(){
+  const open = S.data.alerts.filter(a => a.status==='open').sort(byNew);
+  return open.map(a => `<div class="alert"><div class="row between"><div><div class="b">🚨 EMERGENCY · ${esc(a.flat)}</div>
+    <div class="small">${esc(a.type)} — ${esc(nameOf(a.by))} · ${ago(a.createdAt)}${a.note?` · “${esc(a.note)}”`:''}</div></div>
+    <button class="btn sm" style="background:#fff;color:var(--red)" data-act="ackAlert" data-id="${a.id}">Acknowledge</button></div></div>`).join('');
+}
+function alertsView(){
+  const A = S.data.alerts.slice().sort(byNew);
+  return `<button class="back" data-act="page" data-p="">‹ Back</button><h2>Emergency alerts</h2>${A.length ? A.map(a => `<div class="card"><div class="row between"><b>${esc(a.flat)} · ${esc(a.type)}</b><span class="pill ${a.status==='open'?'red':'green'}">${a.status==='open'?'Open':'Acknowledged'}</span></div>
+    <div class="small muted mt4">${esc(nameOf(a.by))} · ${fmt(a.createdAt)}${a.ackBy?` · ack by ${esc(nameOf(a.ackBy))} ${ago(a.ackAt)}`:''}</div>${a.note?`<div class="small mt4">${esc(a.note)}</div>`:''}</div>`).join('') : `<div class="empty">No emergency alerts.</div>`}`;
+}
+
+/* ============================================================
+   MEMBER
+   ============================================================ */
+function memberView(){
+  return ({ home: memHome, visitors: memVisitors, complaints: () => complaintsView(false), more: memMore }[S.tab] || memHome)();
+}
+function memHome(){
+  const me = S.user; const V = S.data.visitors;
+  const pend = V.filter(v => v.flat===me.flat && v.status==='pending').sort(byNew);
+  const notices = S.data.notices.slice().sort((a,b) => (b.pinned?1:0)-(a.pinned?1:0) || byNew(a,b)).slice(0,2);
+  const myC = S.data.complaints.filter(c => c.flat===me.flat && c.status!=='resolved');
+  return `${pend.map(v => `<div class="card req"><div class="tiny b" style="color:var(--amber)">🔔 VISITOR AT THE GATE · ${ago(v.createdAt)}</div>
+      <div class="big mt8">${esc(v.name)}</div>
+      <div class="small mt4">📞 ${esc(v.phone)} · ${esc(v.purpose)}${v.people>1?` · ${v.people} people`:''}${v.vehicle?` · 🚗 ${esc(v.vehicle)}`:''}</div>
+      <div class="small muted mt4">wants to meet you at ${esc(v.flat)}</div>
+      <div class="grid2 mt12"><button class="btn red" data-act="vDeny" data-id="${v.id}">Deny</button><button class="btn green" data-act="vAllow" data-id="${v.id}">Allow</button></div></div>`).join('')}
+    <h2>Hello, ${esc((me.name||me.username).split(' ')[0])}</h2>
+    <div class="grid2"><div class="stat"><div class="n">${V.filter(v=>v.flat===me.flat && isToday(v.createdAt)).length}</div><div class="l">Visitors today</div></div>
+      <div class="stat"><div class="n">${myC.length}</div><div class="l">Open complaints</div></div></div>
+    <div class="grid2 mt12"><button class="btn ghost" data-act="newPass">${ico('ticket',17)} Guest pass</button><button class="btn ghost" data-act="newComplaint">${ico('chat',17)} Complaint</button></div>
+    <h3>Notices</h3>${notices.length ? notices.map(noticeCard).join('') : `<div class="empty">No notices.</div>`}
+    <div class="mt12"><button class="sos" data-act="sos">${ico('sos',18,2.2)} &nbsp;SOS — Alert security</button></div>`;
+}
+function memVisitors(){
+  const V = S.data.visitors.filter(v => v.flat===S.user.flat).sort(byNew);
+  const P = S.data.passes.filter(p => p.flat===S.user.flat).sort(byNew);
+  const activeP = P.filter(p => !p.used && p.date >= localDateStr());
+  return `<h2>Visitors</h2>
+    <div class="card"><div class="row between"><div><div class="b">Guest passes</div><div class="small muted">Pre-approve a guest so they don't wait at the gate</div></div><button class="btn sm" data-act="newPass">+ New</button></div>
+    ${activeP.map(p => `<div class="row between mt12" style="border-top:1px solid var(--line);padding-top:10px"><div><b>${esc(p.guestName)}</b><div class="tiny muted">${esc(p.date)} · code shown to guard</div></div><div class="otp" style="font-size:18px">${esc(p.code)}</div></div>`).join('')}</div>
+    <h3>History</h3>${V.length ? V.map(v => `<div class="card"><div class="row between"><b>${esc(v.name)}</b>${vpill(v.status)}</div><div class="small muted mt4">${esc(v.purpose)} · 📞 ${esc(v.phone)} · ${fmt(v.createdAt)}${v.preApproved?' · guest pass':''}</div></div>`).join('') : `<div class="empty">No visitors yet.</div>`}`;
+}
+function memMore(){
+  if (S.page==='notices') return noticesView(false);
+  if (S.page==='projects') return approvalsView(false);
+  if (S.page==='profile') return profileView();
+  return `<h2>More</h2><div class="menu">
+    ${menuItem('megaphone','Notice board','page','notices')}
+    ${menuItem('doc','Society projects','page','projects')}
+    ${menuItem('ticket','Create guest pass','newPass')}
+    ${menuItem('user','My profile','page','profile')}
+    ${menuItem('key','Change password','changePw')}</div>
+    <button class="sos mt12" data-act="sos">${ico('sos',18,2.2)} &nbsp;SOS — Alert security</button>`;
+}
+function profileView(){
+  const u = S.user;
+  return `<button class="back" data-act="page" data-p="">‹ Back</button><h2>My profile</h2>
+    <div class="card"><div class="row"><div class="av">${initials(u.name)}</div><div><div class="b">${esc(u.name)}</div><div class="small muted">${esc(u.username)}${u.flat?' · Flat '+esc(u.flat):''}</div></div></div>
+    <div class="small mt12">📞 ${esc(u.phone||'—')}<br>✉️ ${esc(u.email||'—')}</div>
+    <button class="btn sm ghost mt12" data-act="editProfile">Edit phone / email</button></div>`;
+}
+
+/* ============================================================
+   COMPLAINTS (member & admin)
+   ============================================================ */
+function complaintsView(isAdmin){
+  let C = S.data.complaints.slice();
+  if (!isAdmin) C = C.filter(c => c.flat===S.user.flat);
+  const f = S.cfilter;
+  const filters = isAdmin ? [['open','Open'],['overdue','Overdue'],['resolved','Resolved'],['all','All']] : [['open','Open'],['resolved','Resolved'],['all','All']];
+  if (f==='open') C = C.filter(c => c.status!=='resolved');
+  if (f==='overdue') C = C.filter(isOverdue);
+  if (f==='resolved') C = C.filter(c => c.status==='resolved');
+  C.sort((a,b) => f==='open' || f==='overdue' ? (a.firstReplyAt?1:0)-(b.firstReplyAt?1:0) || a.dueAt-b.dueAt : byNew(a,b));
+  return `<div class="row between"><h2>${isAdmin?'Complaints':'My complaints'}</h2>${isAdmin?'':`<button class="btn sm" data-act="newComplaint">+ Raise</button>`}</div>
+    ${isAdmin?`<p class="small muted" style="margin:-6px 2px 10px">Every complaint must get a reply with a solution within ${S.config.slaDays} days.</p>`:''}
+    <div class="chips">${filters.map(([k,l]) => `<button class="chip ${f===k?'on':''}" data-act="set" data-k="cfilter" data-v="${k}">${l}${k==='overdue'?` (${S.data.complaints.filter(isOverdue).length})`:''}</button>`).join('')}</div>
+    ${C.length ? C.map(c => `<div class="card" data-act="openComplaint" data-id="${c.id}" style="cursor:pointer"><div class="row between"><b>${esc(c.title)}</b>${slaInfo(c)}</div>
+      <div class="small muted mt4">${esc(c.category)} · ${esc(c.flat)} · ${fmt(c.createdAt)}${(c.thread||[]).length?` · ${(c.thread||[]).length} repl${(c.thread||[]).length>1?'ies':'y'}`:''}</div></div>`).join('') : `<div class="empty">No complaints here.</div>`}`;
+}
+
+/* ============================================================
+   APPROVALS / PROJECTS
+   ============================================================ */
+function approvalsView(isAdmin){
+  const f = S.afilter;
+  let P = S.data.approvals.slice().sort(byNew);
+  if (f!=='all') P = P.filter(p => p.status===f);
+  return `${isAdmin?'':`<button class="back" data-act="page" data-p="">‹ Back</button>`}<div class="row between"><h2>${isAdmin?'Project approvals':'Society projects'}</h2><button class="btn sm" data-act="newProject">+ ${isAdmin?'New request':'Propose'}</button></div>
+    ${isAdmin?`<p class="small muted" style="margin:-6px 2px 10px">Review requests and sign with a one-time code sent to your email. ${S.config.requiredSignatures>1?`${S.config.requiredSignatures} admin signatures needed.`:''}</p>`:''}
+    <div class="chips">${[['pending','Pending'],['approved','Approved'],['rejected','Rejected'],['all','All']].map(([k,l]) => `<button class="chip ${f===k?'on':''}" data-act="set" data-k="afilter" data-v="${k}">${l}</button>`).join('')}</div>
+    ${P.length ? P.map(p => `<div class="card" data-act="openProject" data-id="${p.id}" style="cursor:pointer"><div class="row between"><b>${esc(p.title)}</b>${apill(p.status)}</div>
+      <div class="small muted mt4">${esc(p.category)} · ${rupees(p.amount)}${p.vendor?' · '+esc(p.vendor):''}</div>
+      <div class="tiny muted mt4">Raised by ${esc(nameOf(p.raisedBy))} · ${fmt(p.createdAt)} · ${(p.signatures||[]).length}/${S.config.requiredSignatures} signed${p.docName?' · 📎 '+esc(p.docName):''}</div></div>`).join('') : `<div class="empty">Nothing here.</div>`}`;
+}
+
+/* ============================================================
+   NOTICES
+   ============================================================ */
+const noticeCard = n => `<div class="card">${n.pinned?'<span class="pill teal">Pinned</span> ':''}<b>${esc(n.title)}</b><div class="small mt4" style="white-space:pre-wrap">${esc(n.body)}</div><div class="tiny muted mt8">${fmt(n.createdAt)} · ${esc(nameOf(n.by))}${S.user.role==='admin'?` · <a href="#" data-act="delNotice" data-id="${n.id}" style="color:var(--red)">Remove</a>`:''}</div></div>`;
+function noticesView(isAdmin){
+  const N = S.data.notices.filter(n => !n.removed).sort((a,b) => (b.pinned?1:0)-(a.pinned?1:0) || byNew(a,b));
+  return `<button class="back" data-act="page" data-p="">‹ Back</button><div class="row between"><h2>Notice board</h2>${isAdmin?`<button class="btn sm" data-act="newNotice">+ Post</button>`:''}</div>${N.length ? N.map(noticeCard).join('') : `<div class="empty">No notices.</div>`}`;
+}
+
+/* ============================================================
+   ADMIN
+   ============================================================ */
+function adminView(){
+  return alertsBanner() + ({ dash: adminDash, users: adminUsers, complaints: () => complaintsView(true), approvals: () => approvalsView(true), more: adminMore }[S.tab] || adminDash)();
+}
+function adminDash(){
+  const D = S.data, members = D.users.filter(u => u.role==='member' && active(u));
+  const total = allFlatIds().length;
+  const overdue = D.complaints.filter(isOverdue);
+  const pend = D.approvals.filter(p => p.status==='pending');
+  const vToday = D.visitors.filter(v => isToday(v.createdAt));
+  return `<h2>Admin dashboard</h2>
+    <div class="grid2">
+      <div class="stat" data-act="tab" data-k="users"><div class="n">${members.length}<span class="small muted">/${total}</span></div><div class="l">Flats with an account</div></div>
+      <div class="stat" data-act="tab" data-k="complaints"><div class="n" style="color:${overdue.length?'var(--red)':'inherit'}">${D.complaints.filter(c=>c.status!=='resolved').length}</div><div class="l">Open complaints${overdue.length?` · <span style="color:var(--red)">${overdue.length} overdue</span>`:''}</div></div>
+      <div class="stat" data-act="tab" data-k="approvals"><div class="n">${pend.length}</div><div class="l">Approvals pending</div></div>
+      <div class="stat" data-act="openVisitorLog"><div class="n">${vToday.length}</div><div class="l">Visitors today</div></div>
+    </div>
+    <div class="grid2 mt12"><button class="btn" data-act="addUser">+ Add member</button><button class="btn ghost" data-act="newNotice">${ico('megaphone',17)} Post notice</button></div>
+    ${overdue.length?`<h3>Overdue complaints</h3>${overdue.map(c => `<div class="card" data-act="openComplaint" data-id="${c.id}" style="cursor:pointer"><div class="row between"><b>${esc(c.title)}</b>${slaInfo(c)}</div><div class="small muted mt4">${esc(c.flat)} · ${esc(c.category)}</div></div>`).join('')}`:''}
+    ${pend.length?`<h3>Waiting for your signature</h3>${pend.slice(0,3).map(p => `<div class="card" data-act="openProject" data-id="${p.id}" style="cursor:pointer"><div class="row between"><b>${esc(p.title)}</b><span class="b">${rupees(p.amount)}</span></div><div class="small muted mt4">${esc(p.vendor||p.category)}</div></div>`).join('')}`:''}
+    <h3>Recent visitors</h3>${vToday.length ? vToday.sort(byNew).slice(0,4).map(v => `<div class="card"><div class="row between"><b>${esc(v.flat)} · ${esc(v.name)}</b>${vpill(v.status)}</div><div class="tiny muted mt4">${esc(v.purpose)} · ${fmt(v.createdAt)}</div></div>`).join('') : `<div class="empty">No visitors today.</div>`}`;
+}
+function adminUsers(){
+  const f = S.ufilter, w = S.uwing;
+  let L = S.data.users.filter(u => u.role!=='admin');
+  if (f==='member') L = L.filter(u => u.role==='member' && active(u));
+  if (f==='security') L = L.filter(u => u.role==='security' && active(u));
+  if (f==='removed') L = L.filter(u => !active(u));
+  if (w!=='all' && f!=='security') L = L.filter(u => u.wing===w);
+  L.sort((a,b) => String(a.username).localeCompare(String(b.username), 'en', {numeric:true}));
+  return `<div class="row between"><h2>Users</h2><button class="btn sm" data-act="addUser">+ Add</button></div>
+    <div class="chips">${[['member','Members'],['security','Security'],['removed','Removed']].map(([k,l]) => `<button class="chip ${f===k?'on':''}" data-act="set" data-k="ufilter" data-v="${k}">${l}</button>`).join('')}
+    ${f!=='security'?`<select class="chip" data-chg="uwing"><option value="all">All wings</option>${S.config.wings.map(x=>`<option ${w===x?'selected':''}>${x}</option>`).join('')}</select>`:''}</div>
+    <div class="card list" style="padding:2px 14px">${L.length ? L.map(u => `<div class="item"><div class="av">${initials(u.name)}</div><div style="flex:1;min-width:0">
+      <div class="row between"><b>${esc(u.username)}</b><span class="pill ${u.role==='security'?'blue':'teal'}">${u.role==='security'?'Security':'Member'}</span></div>
+      <div class="small muted">${esc(u.name)} · ${esc(u.phone||'')}</div>
+      ${!active(u)?`<div class="tiny mt4" style="color:var(--red)">Removed ${fmt(u.removedAt)} — “${esc(u.removedReason)}”</div>`:''}
+      ${u.mustChange && active(u)?`<div class="tiny muted mt4">Has not changed the first password yet</div>`:''}
+      <div class="row mt8 wrap">${active(u)
+        ? `<button class="btn sm line" data-act="resetPw" data-id="${u.id}">Reset password</button><button class="btn sm line" style="color:var(--red)" data-act="removeUser" data-id="${u.id}">Remove</button>`
+        : `<button class="btn sm ghost" data-act="restoreUser" data-id="${u.id}">Restore access</button>`}</div></div></div>`).join('') : `<div class="empty">No users in this list.</div>`}</div>`;
+}
+function adminMore(){
+  if (S.page==='notices') return noticesView(true);
+  if (S.page==='visitors') return visitorLog(true);
+  if (S.page==='removals') return removalsView();
+  if (S.page==='alerts') return alertsView();
+  if (S.page==='settings') return settingsView();
+  return `<h2>More</h2><div class="menu">
+    ${menuItem('megaphone','Notice board','page','notices')}
+    ${menuItem('log','Visitor log','page','visitors')}
+    ${menuItem('sos','Emergency alerts','page','alerts')}
+    ${menuItem('trash','Removal history','page','removals')}
+    ${menuItem('gear','Society settings','page','settings')}
+    ${menuItem('key','Change password','changePw')}</div>`;
+}
+function removalsView(){
+  const R = S.data.removals.slice().sort(byNew);
+  return `<button class="back" data-act="page" data-p="">‹ Back</button><h2>Removal history</h2>${R.length ? R.map(r => `<div class="card"><div class="row between"><b>${esc(r.username)}</b><span class="pill ${r.action==='restored'?'green':'red'}">${r.action==='restored'?'Restored':'Removed'}</span></div>
+    <div class="small mt4">${esc(r.name||'')}${r.flat?' · '+esc(r.flat):''}</div><div class="small mt4">Reason: ${esc(r.reason)}</div><div class="tiny muted mt4">${fmt(r.createdAt)} by ${esc(nameOf(r.by))}</div></div>`).join('') : `<div class="empty">No removals yet.</div>`}`;
+}
+function settingsView(){
+  const c = S.config;
+  return `<button class="back" data-act="page" data-p="">‹ Back</button><h2>Society settings</h2>
+    <button class="btn full ghost" data-act="editSettings">Edit settings</button>
+    <div class="card mt12 small" style="line-height:1.9">
+      <b>Name:</b> ${esc(c.name)}<br><b>Wings:</b> ${c.wings.map(esc).join(', ')}<br><b>Floors:</b> ${c.ground?'Ground + ':''}${c.floors}<br><b>Flats per floor:</b> ${c.flatsPerFloor}<br>
+      <b>Total flats:</b> ${allFlatIds().length}<br><b>Flat numbering:</b> floor + flat (e.g. ${c.wings[0]}-${Math.min(3,c.floors)}${Math.min(3,c.flatsPerFloor)}${c.ground?`, ground floor ${c.wings[0]}-01`:''})<br>
+      <b>Signatures needed per project:</b> ${c.requiredSignatures}<br><b>Complaint reply deadline:</b> ${c.slaDays} days</div>
+    ${S.mode==='demo'?`<button class="btn full line mt12" data-act="resetDemo">Reset demo data</button>`:''}`;
+}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+let modalLocked = false;
+function openModal(title, body, locked=false){ modalLocked = locked;
+  $('#sheet').innerHTML = `<div class="hd"><h4>${title}</h4>${locked?'':'<button class="x" data-act="closeModal" type="button">✕</button>'}</div>${body}`;
+  $('#modal').classList.add('open');
+  const f = $('#sheet input:not([type=hidden]):not([readonly]), #sheet textarea'); if (f && !('ontouchstart' in window)) setTimeout(()=>f.focus(), 60);
+}
+function closeModal(force){ if (modalLocked && !force) return; modalLocked = false; $('#modal').classList.remove('open'); $('#sheet').innerHTML=''; if (S.dirty) render(); }
+const sel = (name, opts, val='') => `<select class="in" name="${name}">${opts.map(o => { const [v,l] = Array.isArray(o)?o:[o,o]; return `<option value="${esc(v)}" ${v===val?'selected':''}>${esc(l)}</option>`; }).join('')}</select>`;
+
+function openChangePassword(forced){
+  openModal(forced ? 'Set your own password' : 'Change password', `<form data-form="changePw">
+    ${forced?`<p class="small muted">Welcome! For your security, replace the password the admin gave you before using the app.</p>`:''}
+    <label class="f">Current password</label><input class="in" type="password" name="old" required>
+    <label class="f">New password (min 6 characters)</label><input class="in" type="password" name="n1" minlength="6" required>
+    <label class="f">Confirm new password</label><input class="in" type="password" name="n2" minlength="6" required>
+    <button class="btn full mt12">Update password</button>
+    ${forced?`<button class="btn full line mt8" type="button" data-act="logout">Log out</button>`:''}</form>`, forced);
+}
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+const ACT = {
+  closeModal: () => closeModal(),
+  logout: () => logout(),
+  fill: d => { const f = $('#loginForm'); f.username.value = d.u; f.password.value = d.p; },
+  resetDemo: async () => { await Local.reset(); S.user = null; closeModal(true); toast('Demo data reset', 'ok'); render(); },
+  tab: d => { S.tab = d.k; S.page = ''; window.scrollTo(0,0); render(); },
+  page: d => { S.page = d.p; window.scrollTo(0,0); render(); },
+  set: d => { S[d.k] = d.v; render(); },
+  wing: d => { S.wing = d.w; render(); },
+  changePw: () => openChangePassword(false),
+  openVisitorLog: () => { S.tab = 'more'; S.page = 'visitors'; render(); },
+
+  /* security */
+  flat: d => {
+    const m = memberOf(d.f);
+    const open = S.data.visitors.filter(v => v.flat===d.f && ['pending','allowed'].includes(v.status));
+    if (!m) { openModal(`Flat ${esc(d.f)}`, `<p class="small">No active member account for this flat, so the app cannot ask anyone for approval.</p><p class="small muted mt8">Call the office or ask the admin to create the account <b>${esc(d.f)}</b>.</p><button class="btn full line mt12" data-act="closeModal">OK</button>`); return; }
+    openModal(`Visitor for ${esc(d.f)}`, `<div class="card" style="background:var(--brandSoft);border:0"><div class="row"><div class="av" style="background:#fff">${initials(m.name)}</div><div><b>${esc(m.name)}</b><div class="small muted">Resident · ${esc(d.f)}</div></div></div></div>
+      ${open.length?`<p class="small" style="color:var(--amber)">${open.length} request(s) already active for this flat.</p>`:''}
+      <form data-form="visitor"><input type="hidden" name="flat" value="${esc(d.f)}">
+      <label class="f">Visitor name *</label><input class="in" name="name" required maxlength="60">
+      <label class="f">Mobile number *</label><input class="in" name="phone" inputmode="tel" required pattern="[0-9+ ]{10,14}" placeholder="10-digit mobile">
+      <div class="grid2"><div><label class="f">Purpose</label>${sel('purpose', PURPOSES)}</div><div><label class="f">No. of people</label><input class="in" name="people" type="number" min="1" max="50" value="1"></div></div>
+      <label class="f">Vehicle number (optional)</label><input class="in" name="vehicle" maxlength="15" placeholder="MH 43 AB 1234">
+      <button class="btn full mt12">${ico('bell',17)} Notify resident</button></form>`);
+  },
+  vCancel: d => W(() => Store.update('visitors', d.id, { status:'cancelled', closed:true })),
+  vEnter: d => W(() => Store.update('visitors', d.id, { status:'entered', enteredAt: now() })).then(ok => ok && toast('Marked as entered','ok')),
+  vExit: d => W(() => Store.update('visitors', d.id, { status:'exited', exitedAt: now(), closed:true })),
+  vClose: d => W(() => Store.update('visitors', d.id, { closed:true })),
+  verifyPass: () => openModal('Verify guest pass', `<form data-form="verifyPass"><p class="small muted">Ask the guest for the 6-digit code the resident shared.</p>
+    <label class="f">Pass code</label><input class="in" name="code" inputmode="numeric" maxlength="6" required style="font-size:22px;letter-spacing:.3em;text-align:center">
+    <button class="btn full mt12">Check code</button></form><div id="passResult"></div>`),
+  admitPass: async d => {
+    const p = S.data.passes.find(x => x.id===d.id); if (!p) return;
+    const ok = await W(async () => {
+      await Store.add('visitors', { flat:p.flat, wing:p.flat.split('-')[0], name:p.guestName, phone:p.phone||'', purpose:'Guest', people:Number(p.people||1), vehicle:'', status:'entered', preApproved:true, passId:p.id, createdAt:now(), enteredAt:now(), guard:S.user.id });
+      await Store.update('passes', p.id, { used:true, usedAt:now(), usedBy:S.user.id });
+    });
+    if (ok) { closeModal(); toast(`${p.guestName} admitted to ${p.flat}`, 'ok'); }
+  },
+  ackAlert: d => W(() => Store.update('alerts', d.id, { status:'ack', ackBy:S.user.id, ackAt:now() })),
+
+  /* member */
+  vAllow: d => W(() => Store.update('visitors', d.id, { status:'allowed', respondedAt:now(), respondedBy:S.user.id })).then(ok => ok && toast('Visitor allowed. Security has been notified.','ok')),
+  vDeny: d => W(() => Store.update('visitors', d.id, { status:'denied', respondedAt:now(), respondedBy:S.user.id })).then(ok => ok && toast('Visitor denied. Security has been notified.')),
+  newPass: () => openModal('New guest pass', `<form data-form="pass"><label class="f">Guest name *</label><input class="in" name="guestName" required maxlength="60">
+    <label class="f">Guest mobile (optional)</label><input class="in" name="phone" inputmode="tel">
+    <div class="grid2"><div><label class="f">Visit date</label><input class="in" type="date" name="date" value="${localDateStr()}" min="${localDateStr()}" required></div><div><label class="f">People</label><input class="in" type="number" name="people" min="1" value="1"></div></div>
+    <button class="btn full mt12">Create pass</button></form>`),
+  sos: () => openModal('Send emergency alert?', `<form data-form="sos"><p class="small muted">Security and the society admin will get an alarm immediately.</p>
+    <label class="f">Type</label>${sel('type', ['Medical emergency','Fire','Security / intruder','Lift stuck','Other'])}
+    <label class="f">Note (optional)</label><input class="in" name="note" maxlength="120" placeholder="e.g. elderly person fell">
+    <button class="sos mt12">SEND SOS</button></form>`),
+  editProfile: () => openModal('Edit profile', `<form data-form="profile"><label class="f">Mobile</label><input class="in" name="phone" value="${esc(S.user.phone||'')}" inputmode="tel">
+    <label class="f">Email</label><input class="in" name="email" type="email" value="${esc(S.user.email||'')}"><button class="btn full mt12">Save</button></form>`),
+
+  /* complaints */
+  newComplaint: () => openModal('Raise a complaint', `<form data-form="complaint"><label class="f">Category</label>${sel('category', COMPLAINT_CATS)}
+    <label class="f">Title *</label><input class="in" name="title" required maxlength="80" placeholder="Short summary">
+    <label class="f">Details *</label><textarea class="in" name="description" required maxlength="1000" placeholder="What happened, where, since when"></textarea>
+    <p class="tiny muted mt8">The committee will reply with a solution within ${S.config.slaDays} days.</p>
+    <button class="btn full mt12">Submit complaint</button></form>`),
+  openComplaint: d => {
+    const c = S.data.complaints.find(x => x.id===d.id); if (!c) return;
+    const isAdmin = S.user.role==='admin';
+    openModal(esc(c.title), `<div class="row wrap">${slaInfo(c)}<span class="pill">${esc(c.category)}</span><span class="pill">${esc(c.flat)}</span></div>
+      <div class="thread"><div class="msg"><div class="who">${esc(nameOf(c.by))} · ${fmt(c.createdAt)}</div>${esc(c.description)}</div>
+      ${(c.thread||[]).map(m => `<div class="msg ${m.role==='admin'?'admin':''}"><div class="who">${m.role==='admin'?'Committee':esc(nameOf(m.by))} · ${fmt(m.at)}</div>${esc(m.text)}</div>`).join('')}</div>
+      <p class="tiny muted mt8">Reply deadline: ${fmt(c.dueAt)}</p>
+      <form data-form="reply" class="mt8"><input type="hidden" name="id" value="${c.id}">
+      <label class="f">${isAdmin?'Reply with solution':'Add a message'}</label><textarea class="in" name="text" required maxlength="1000"></textarea>
+      ${isAdmin?`<label class="f">Status</label>${sel('status', [['in_progress','In progress'],['resolved','Resolved']], c.status==='resolved'?'resolved':'in_progress')}`:''}
+      <button class="btn full mt12">Send</button></form>
+      ${!isAdmin && c.status!=='resolved'?`<button class="btn full line mt8" data-act="resolveComplaint" data-id="${c.id}">My issue is solved — close it</button>`:''}
+      ${!isAdmin && c.status==='resolved'?`<button class="btn full line mt8" data-act="reopenComplaint" data-id="${c.id}">Reopen complaint</button>`:''}`);
+  },
+  resolveComplaint: d => W(() => Store.update('complaints', d.id, { status:'resolved', resolvedAt:now() })).then(ok => { if(ok){ closeModal(); toast('Complaint closed','ok'); } }),
+  reopenComplaint: d => W(() => Store.update('complaints', d.id, { status:'open', resolvedAt:null })).then(ok => { if(ok){ closeModal(); toast('Complaint reopened'); } }),
+
+  /* projects */
+  newProject: () => openModal(S.user.role==='admin'?'New approval request':'Propose a project', `<form data-form="project">
+    <label class="f">Project title *</label><input class="in" name="title" required maxlength="90">
+    <div class="grid2"><div><label class="f">Category</label>${sel('category', PROJECT_CATS)}</div><div><label class="f">Estimated cost (₹)</label><input class="in" name="amount" type="number" min="0" step="1"></div></div>
+    <label class="f">Vendor (optional)</label><input class="in" name="vendor" maxlength="80">
+    <label class="f">Description *</label><textarea class="in" name="description" required maxlength="2000"></textarea>
+    <label class="f">Quotation / document (image or PDF, max 180 KB in prototype)</label><input class="in" type="file" name="doc" accept="image/*,application/pdf">
+    <button class="btn full mt12">Submit for approval</button></form>`),
+  openProject: d => {
+    const p = S.data.approvals.find(x => x.id===d.id); if (!p) return;
+    const isAdmin = S.user.role==='admin', mine = (p.signatures||[]).some(s => s.by===S.user.id);
+    openModal(esc(p.title), `<div class="row wrap">${apill(p.status)}<span class="pill">${esc(p.category)}</span></div>
+      <div class="card mt12 small" style="line-height:1.8"><b>Cost:</b> ${rupees(p.amount)}<br>${p.vendor?`<b>Vendor:</b> ${esc(p.vendor)}<br>`:''}<b>Raised by:</b> ${esc(nameOf(p.raisedBy))} · ${fmt(p.createdAt)}
+      <div class="mt8" style="white-space:pre-wrap">${esc(p.description)}</div>
+      ${p.docName?`<div class="mt8">📎 <b>${esc(p.docName)}</b> ${p.docSize?`(${Math.round(p.docSize/1024)} KB)`:''}</div>${String(p.docData||'').startsWith('data:image')?`<img class="docprev" src="${p.docData}" alt="">`:''}`:''}</div>
+      <h3 style="margin-top:6px">Signatures (${(p.signatures||[]).length}/${S.config.requiredSignatures})</h3>
+      ${(p.signatures||[]).map(s => `<div class="sig">✔ Signed by <b>${esc(s.name)}</b> (${esc(s.email)})<br>${fmt(s.at)} · Signature ID <code>${esc(s.sigId)}</code> · verified by email OTP</div>`).join('') || '<p class="small muted">Not signed yet.</p>'}
+      ${p.status==='rejected'?`<div class="card mt8" style="background:var(--redSoft)"><b>Rejected</b> by ${esc(nameOf(p.rejectedBy))}: ${esc(p.rejectReason)}</div>`:''}
+      ${isAdmin && p.status==='pending' && !mine ? `<div class="grid2 mt12"><button class="btn line" style="color:var(--red)" data-act="rejectProject" data-id="${p.id}">Reject</button><button class="btn" data-act="signProject" data-id="${p.id}">Sign with OTP</button></div>` : ''}
+      ${isAdmin && p.status==='pending' && mine ? `<p class="small muted mt12">You have signed. Waiting for other admin signatures.</p>` : ''}`);
+  },
+  signProject: d => {
+    const p = S.data.approvals.find(x => x.id===d.id); if (!p) return;
+    openModal('Sign document', `<p class="small">You are signing <b>${esc(p.title)}</b> for ${rupees(p.amount)}.</p>
+      <form data-form="sendOtp"><input type="hidden" name="id" value="${p.id}"><label class="f">Send one-time code to</label>
+      <input class="in" type="email" name="email" value="${esc(S.user.email||'')}" required><button class="btn full mt12">Send OTP to email</button></form><div id="otpStep"></div>`);
+  },
+  rejectProject: d => openModal('Reject request', `<form data-form="rejectProject"><input type="hidden" name="id" value="${d.id}"><label class="f">Reason *</label><textarea class="in" name="reason" required maxlength="500"></textarea><button class="btn full red mt12">Reject</button></form>`),
+
+  /* notices */
+  newNotice: () => openModal('Post a notice', `<form data-form="notice"><label class="f">Title *</label><input class="in" name="title" required maxlength="90">
+    <label class="f">Message *</label><textarea class="in" name="body" required maxlength="2000"></textarea>
+    <label class="row small mt12" style="gap:8px"><input type="checkbox" name="pinned"> Pin to top</label><button class="btn full mt12">Post to all members</button></form>`),
+  delNotice: (d, el, e) => { e.preventDefault(); W(() => Store.update('notices', d.id, { removed:true })); },
+
+  /* admin: users */
+  addUser: () => {
+    const taken = new Set(S.data.users.filter(u => u.role==='member' && active(u)).map(u => u.flat));
+    const w = S.config.wings[0];
+    openModal('Add user', `<form data-form="addUser" id="addUserForm">
+      <label class="f">Role</label>${sel('role', [['member','Member (flat resident)'],['security','Security guard']])}
+      <div id="memberFields"><div class="grid2"><div><label class="f">Wing</label>${sel('wing', S.config.wings, w)}</div>
+        <div><label class="f">Flat</label><select class="in" name="flatNo">${flatOptions(w, taken)}</select></div></div></div>
+      <div id="secFields" style="display:none"><label class="f">Username *</label><input class="in" name="secUser" placeholder="e.g. guard2" pattern="[A-Za-z0-9_.\-]{3,20}"></div>
+      <p class="small mt8">Username: <b id="unamePreview">${w}-${flatsOf(w).slice(-1)[0].row[0].no}</b></p>
+      <label class="f">Full name *</label><input class="in" name="name" required maxlength="60">
+      <label class="f">Mobile *</label><input class="in" name="phone" inputmode="tel" required>
+      <label class="f">Email (for notices & OTP)</label><input class="in" name="email" type="email">
+      <label class="f">Initial password *</label><div class="row"><input class="in" name="password" value="${genPass()}" required minlength="6"><button class="btn sm line" type="button" data-act="genPw">New</button></div>
+      <p class="tiny muted mt4">The user is asked to change it on first login.</p>
+      <button class="btn full mt12">Create account</button></form>`);
+    updateAddUserForm();
+  },
+  genPw: () => { const f = $('#addUserForm') || $('#sheet form'); f.password.value = genPass(); },
+  resetPw: d => { const u = userById(d.id); openModal('Reset password', `<form data-form="resetPw"><input type="hidden" name="id" value="${d.id}"><p class="small">Set a new temporary password for <b>${esc(u.username)}</b> (${esc(u.name)}).</p>
+    <label class="f">New password</label><div class="row"><input class="in" name="password" value="${genPass()}" required minlength="6"><button class="btn sm line" type="button" data-act="genPw">New</button></div>
+    <button class="btn full mt12">Reset & show credentials</button></form>`); },
+  removeUser: d => { const u = userById(d.id); openModal('Remove user', `<form data-form="removeUser"><input type="hidden" name="id" value="${d.id}">
+    <p class="small">Remove <b>${esc(u.username)}</b> (${esc(u.name)})? They will be logged out and can no longer use the app. History is kept.</p>
+    <label class="f">Reason *</label>${sel('reasonType', ['Flat sold','Tenant moved out','Resident moved out','Duplicate account','Security staff left','Misuse of app','Other'])}
+    <label class="f">Details *</label><textarea class="in" name="reason" required minlength="5" maxlength="300" placeholder="Write the reason for the record"></textarea>
+    <button class="btn full red mt12">Remove user</button></form>`); },
+  restoreUser: d => { const u = userById(d.id); openModal('Restore access', `<form data-form="restoreUser"><input type="hidden" name="id" value="${d.id}"><p class="small">Restore <b>${esc(u.username)}</b>?</p>
+    <label class="f">Reason *</label><input class="in" name="reason" required maxlength="200"><button class="btn full mt12">Restore</button></form>`); },
+  copyCreds: async d => { try { await navigator.clipboard.writeText($('#credText').textContent); toast('Copied — paste it in WhatsApp/SMS','ok'); } catch(e) { toast('Copy not allowed here — select the text and copy it'); } },
+  editSettings: () => { const c = S.config; openModal('Society settings', `<form data-form="settings">
+    <label class="f">Society name</label><input class="in" name="name" value="${esc(c.name)}" required>
+    <label class="f">Wings (comma separated)</label><input class="in" name="wings" value="${esc(c.wings.join(', '))}" required>
+    <label class="row small mt12" style="gap:8px"><input type="checkbox" name="ground" ${c.ground?'checked':''}> Ground floor has flats (01, 02…)</label>
+    <div class="grid2"><div><label class="f">Floors above ground</label><input class="in" type="number" name="floors" min="1" max="40" value="${c.floors}"></div>
+    <div><label class="f">Flats per floor</label><input class="in" type="number" name="flatsPerFloor" min="1" max="9" value="${c.flatsPerFloor}"></div></div>
+    <div class="grid2"><div><label class="f">Signatures per project</label><input class="in" type="number" name="requiredSignatures" min="1" max="5" value="${c.requiredSignatures}"></div>
+    <div><label class="f">Complaint reply days</label><input class="in" type="number" name="slaDays" min="1" max="30" value="${c.slaDays}"></div></div>
+    <button class="btn full mt12">Save</button></form>`); }
+};
+function flatOptions(w, taken){
+  return flatsOf(w).slice().reverse().flatMap(r => r.row).map(f => `<option value="${f.no}" ${taken.has(f.id)?'disabled':''}>${f.no}${taken.has(f.id)?' (has account)':''}</option>`).join('');
+}
+function updateAddUserForm(){
+  const f = $('#addUserForm'); if (!f) return;
+  const isM = f.role.value==='member';
+  $('#memberFields').style.display = isM ? '' : 'none'; $('#secFields').style.display = isM ? 'none' : '';
+  f.secUser.required = !isM;
+  $('#unamePreview').textContent = isM ? `${f.wing.value}-${f.flatNo.value}` : (f.secUser.value || 'guard…');
+}
+function showCreds(u, password, title){
+  const txt = `${S.config.name} – app login\nUsername: ${u}\nPassword: ${password}\n(Please change your password after logging in.)`;
+  openModal(title, `<p class="small">Share these details with the user. The password is not shown again.</p><div class="credbox" id="credText">${esc(txt)}</div>
+    <div class="grid2 mt12"><button class="btn ghost" data-act="copyCreds">Copy</button><button class="btn" data-act="closeModal">Done</button></div>`);
+}
+
+/* ============================================================
+   FORMS
+   ============================================================ */
+const FORMS = {
+  async login(v){
+    if (cloud()) {
+      const { data, error } = await Cloud.sb.auth.signInWithPassword({ email: emailOf(v.username), password: v.password });
+      if (error) { toast(/banned/i.test(error.message) ? 'This account has been removed. Contact the society office.' : (/fetch|network/i.test(error.message) ? 'No internet connection' : 'Wrong username or password'), 'err'); return; }
+      S.loaded = false; render();
+      if (await Cloud.afterLogin(data.user.id)) toast(`Welcome, ${S.user.name || S.user.username}`, 'ok');
+      return;
+    }
+    const id = U(v.username); const u = userById(id);
+    if (!u || !(u.passHash === await hash(id, v.password))) { toast('Wrong username or password', 'err'); return; }
+    if (!active(u)) { toast('This account has been removed. Contact the society office.', 'err'); return; }
+    $('#main').innerHTML = ''; startSession(u); toast(`Welcome, ${u.name || u.username}`, 'ok');
+  },
+  async changePw(v){
+    if (cloud()) {
+      if (v.n1 !== v.n2) return toast('New passwords do not match', 'err');
+      if (v.n1 === v.old) return toast('Choose a different password', 'err');
+      const chk = await Cloud.sb.auth.signInWithPassword({ email: emailOf(S.user.username), password: v.old });
+      if (chk.error) return toast('Current password is wrong', 'err');
+      const up = await Cloud.sb.auth.updateUser({ password: v.n1 });
+      if (up.error) return toast('Could not change password: ' + up.error.message, 'err');
+      const ok = await W(() => Store.update('users', S.user.id, { mustChange:false, pwChangedAt: now() }));
+      if (ok) { closeModal(true); toast('Password updated', 'ok'); }
+      return;
+    }
+    if (await hash(S.user.id, v.old) !== S.user.passHash) return toast('Current password is wrong', 'err');
+    if (v.n1 !== v.n2) return toast('New passwords do not match', 'err');
+    if (v.n1 === v.old) return toast('Choose a different password', 'err');
+    const ok = await W(async () => Store.update('users', S.user.id, { passHash: await hash(S.user.id, v.n1), mustChange:false, pwChangedAt: now() }));
+    if (ok) { closeModal(true); toast('Password updated', 'ok'); }
+  },
+  async visitor(v){
+    const phone = v.phone.replace(/\D/g,'');
+    if (phone.length < 10) return toast('Enter a valid mobile number', 'err');
+    const ok = await W(() => Store.add('visitors', { flat:v.flat, wing:v.flat.split('-')[0], name:v.name.trim(), phone, purpose:v.purpose, people:Number(v.people||1), vehicle:v.vehicle.trim().toUpperCase(), status:'pending', createdAt:now(), guard:S.user.id }));
+    if (ok) { closeModal(); toast(`Request sent to ${v.flat}. Wait for "Allow" before letting them in.`, 'ok'); }
+  },
+  verifyPass(v){
+    const code = v.code.trim(); const today = localDateStr();
+    const p = S.data.passes.find(x => x.code===code && !x.used && x.date===today);
+    const any = S.data.passes.find(x => x.code===code);
+    $('#passResult').innerHTML = p
+      ? `<div class="card mt12" style="background:var(--greenSoft);border-color:#bfe3cc"><b>✔ Valid pass</b><div class="small mt4">${esc(p.guestName)} → ${esc(p.flat)} (${esc(nameOf(p.createdBy))})${p.people>1?` · ${p.people} people`:''}</div>
+         <button class="btn full green mt12" data-act="admitPass" data-id="${p.id}">Allow entry</button></div>`
+      : `<div class="card mt12" style="background:var(--redSoft)"><b>✖ Not valid</b><div class="small mt4">${any ? (any.used ? 'This pass was already used.' : `This pass is for ${esc(any.date)}, not today.`) : 'No pass with this code.'} Use the normal flat request instead.</div></div>`;
+  },
+  async pass(v){
+    const code = String(Math.floor(100000 + Math.random()*900000));
+    const ok = await W(() => Store.add('passes', { flat:S.user.flat, createdBy:S.user.id, guestName:v.guestName.trim(), phone:v.phone.trim(), people:Number(v.people||1), date:v.date, code, used:false, createdAt:now() }));
+    if (ok) openModal('Guest pass created', `<p class="small">Share this code with <b>${esc(v.guestName)}</b>. Valid on ${esc(v.date)} for one entry.</p>
+      <div class="card mt12" style="text-align:center"><div class="otp" style="font-size:34px">${code}</div><div class="tiny muted mt4">${esc(S.config.name)} · ${esc(S.user.flat)}</div></div>
+      <div class="credbox" id="credText" style="display:none">${esc(`Gate pass for ${S.config.name}, flat ${S.user.flat}: code ${code} (valid ${v.date})`)}</div>
+      <div class="grid2"><button class="btn ghost" data-act="copyCreds">Copy message</button><button class="btn" data-act="closeModal">Done</button></div>`);
+  },
+  async sos(v){
+    const ok = await W(() => Store.add('alerts', { flat:S.user.flat, by:S.user.id, type:v.type, note:v.note.trim(), status:'open', createdAt:now() }));
+    if (ok) { closeModal(); toast('🚨 Alert sent to security and admin', 'ok'); }
+  },
+  async profile(v){ const ok = await W(() => Store.update('users', S.user.id, { phone:v.phone.trim(), email:v.email.trim() })); if (ok) { closeModal(); toast('Profile saved','ok'); } },
+  async complaint(v){
+    const t = now();
+    const ok = await W(() => Store.add('complaints', { flat:S.user.flat, by:S.user.id, category:v.category, title:v.title.trim(), description:v.description.trim(), status:'open', createdAt:t, dueAt:t + S.config.slaDays*864e5, thread:[] }));
+    if (ok) { closeModal(); S.cfilter='open'; toast(`Complaint submitted. Reply due within ${S.config.slaDays} days.`, 'ok'); }
+  },
+  async reply(v){
+    const c = S.data.complaints.find(x => x.id===v.id); if (!c) return;
+    const isAdmin = S.user.role==='admin';
+    const patch = { thread: [ ...(c.thread||[]), { by:S.user.id, role: isAdmin?'admin':'member', text:v.text.trim(), at:now() } ] };
+    if (isAdmin) { patch.status = v.status; if (!c.firstReplyAt) patch.firstReplyAt = now(); if (v.status==='resolved') patch.resolvedAt = now(); }
+    else if (c.status==='resolved') patch.status = 'open';
+    const ok = await W(() => Store.update('complaints', c.id, patch));
+    if (ok) { closeModal(); toast('Reply sent', 'ok'); }
+  },
+  async project(v, form){
+    const file = form.doc.files[0]; let docData = '', docName = '', docSize = 0;
+    if (file) {
+      if (file.size > 180*1024) return toast('File is too large for the prototype (max 180 KB). The production app will support large PDFs.', 'err');
+      docData = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); });
+      docName = file.name; docSize = file.size;
+    }
+    const ok = await W(() => Store.add('approvals', { title:v.title.trim(), category:v.category, amount:Number(v.amount||0), vendor:v.vendor.trim(), description:v.description.trim(), raisedBy:S.user.id, createdAt:now(), status:'pending', signatures:[], docName, docData, docSize }));
+    if (ok) { closeModal(); S.afilter='pending'; toast('Sent for admin approval', 'ok'); }
+  },
+  async sendOtp(v){
+    if (cloud()) {
+      let res = null;
+      const ok = await W(async () => { res = await Cloud.fn('sign-otp', { action:'send', id:v.id, email:v.email }); });
+      if (!ok) return;
+      $('#otpStep').innerHTML = (res.sent
+        ? `<div class="mail">📧 A 6-digit code was sent to <b>${esc(res.email)}</b>. It is valid for 10 minutes.</div>`
+        : `<div class="mail"><div class="tiny b" style="color:var(--blue)">EMAIL SERVICE NOT CONNECTED YET</div><div class="small mt4">Until an email service is added, the code is shown here:</div><div class="otp mt8">${esc(res.devOtp)}</div></div>`)
+        + `<form data-form="verifyOtp" class="mt12"><input type="hidden" name="id" value="${v.id}"><label class="f">Enter the 6-digit code</label>
+           <input class="in" name="otp" inputmode="numeric" maxlength="6" required style="font-size:22px;letter-spacing:.3em;text-align:center"><button class="btn full green mt12">Verify & sign</button></form>`;
+      return;
+    }
+    const otp = String(Math.floor(100000 + Math.random()*900000));
+    const ok = await W(async () => Store.update('approvals', v.id, { otpHash: await hash(S.user.id, 'otp:'+otp+':'+v.id), otpExp: now()+10*6e4, otpFor: S.user.id, otpEmail: v.email }));
+    if (!ok) return;
+    $('#otpStep').innerHTML = `<div class="mail"><div class="tiny b" style="color:var(--blue)">📧 SIMULATED EMAIL (prototype)</div>
+      <div class="small mt4">To: ${esc(v.email)}<br>Subject: Your signing code for “${esc(S.data.approvals.find(p=>p.id===v.id)?.title||'')}”</div>
+      <div class="otp mt8">${otp}</div><div class="tiny muted">In production this code is emailed and never shown here. Valid 10 minutes.</div></div>
+      <form data-form="verifyOtp" class="mt12"><input type="hidden" name="id" value="${v.id}"><label class="f">Enter the 6-digit code from your email</label>
+      <input class="in" name="otp" inputmode="numeric" maxlength="6" required style="font-size:22px;letter-spacing:.3em;text-align:center"><button class="btn full green mt12">Verify & sign</button></form>`;
+    toast('OTP sent to '+v.email);
+  },
+  async verifyOtp(v){
+    if (cloud()) {
+      let res = null;
+      const ok = await W(async () => { res = await Cloud.fn('sign-otp', { action:'verify', id:v.id, otp:v.otp }); await Cloud.load('approvals'); onData(); });
+      if (ok) { closeModal(); toast(res.approved ? '✔ Signed — project approved' : '✔ Signed — waiting for other signatures', 'ok'); }
+      return;
+    }
+    const p = S.data.approvals.find(x => x.id===v.id); if (!p) return;
+    if (p.otpFor !== S.user.id || !p.otpExp || now() > p.otpExp) return toast('Code expired. Send a new one.', 'err');
+    if (await hash(S.user.id, 'otp:'+v.otp.trim()+':'+p.id) !== p.otpHash) return toast('Wrong code', 'err');
+    const at = now();
+    const sigId = (await hash(S.user.id, `sign:${p.id}:${at}:${p.title}:${p.amount}`)).slice(0,16);
+    const sigs = [ ...(p.signatures||[]), { by:S.user.id, name:S.user.name||S.user.username, email:p.otpEmail, at, sigId } ];
+    const done = sigs.length >= S.config.requiredSignatures;
+    const ok = await W(() => Store.update('approvals', p.id, { signatures:sigs, status: done?'approved':'pending', approvedAt: done?at:null, otpHash:null, otpExp:null, otpFor:null }));
+    if (ok) { closeModal(); toast(done ? '✔ Signed — project approved' : '✔ Signed — waiting for other signatures', 'ok'); }
+  },
+  async rejectProject(v){ const ok = await W(() => Store.update('approvals', v.id, { status:'rejected', rejectReason:v.reason.trim(), rejectedBy:S.user.id, rejectedAt:now() })); if (ok) { closeModal(); toast('Request rejected'); } },
+  async notice(v){ const ok = await W(() => Store.add('notices', { title:v.title.trim(), body:v.body.trim(), pinned: !!v.pinned, by:S.user.id, createdAt:now() })); if (ok) { closeModal(); toast('Notice posted','ok'); } },
+  async addUser(v){
+    const isM = v.role==='member';
+    const username = isM ? `${v.wing}-${v.flatNo}` : v.secUser.trim();
+    const id = U(username);
+    if (!isM && !/^[A-Za-z0-9_.-]{3,20}$/.test(username)) return toast('Username: 3–20 letters/numbers', 'err');
+    if (cloud()) {
+      let res = null;
+      const ok = await W(async () => { res = await Cloud.fn('admin-users', { action:'create', role:v.role, username, wing:v.wing, name:v.name, phone:v.phone, email:v.email, password:v.password }); await Cloud.load('users'); onData(); });
+      if (ok) showCreds(res.username, v.password, 'Account created');
+      return;
+    }
+    const ex = userById(id);
+    if (ex && active(ex)) return toast(`${username} already exists`, 'err');
+    if (ex && ex.role==='admin') return toast('That username is reserved', 'err');
+    const doc = { username, role:v.role, name:v.name.trim(), phone:v.phone.trim(), email:v.email.trim(), passHash: await hash(id, v.password), active:true, mustChange:true, createdAt:now(), createdBy:S.user.id };
+    if (isM) { doc.wing = v.wing; doc.flat = `${v.wing}-${v.flatNo}`; }
+    const ok = await W(() => Store.set('users', id, doc));
+    if (ok) showCreds(username, v.password, 'Account created');
+  },
+  async resetPw(v){ const u = userById(v.id);
+    if (cloud()) { const ok = await W(async () => { await Cloud.fn('admin-users', { action:'reset_password', id:v.id, password:v.password }); await Cloud.load('users'); onData(); }); if (ok) showCreds(u.username, v.password, 'Password reset'); return; } const ok = await W(async () => Store.update('users', v.id, { passHash: await hash(v.id, v.password), mustChange:true })); if (ok) showCreds(u.username, v.password, 'Password reset'); },
+  async removeUser(v){
+    const u = userById(v.id); const reason = `${v.reasonType}: ${v.reason.trim()}`;
+    if (cloud()) { const ok = await W(async () => { await Cloud.fn('admin-users', { action:'remove', id:v.id, reason }); await Promise.all([Cloud.load('users'), Cloud.load('removals')]); onData(); }); if (ok) { closeModal(); toast(`${u.username} removed`, 'ok'); } return; }
+    const ok = await W(async () => {
+      await Store.update('users', v.id, { active:false, removedAt:now(), removedReason:reason, removedBy:S.user.id });
+      await Store.add('removals', { userId:v.id, username:u.username, name:u.name, flat:u.flat||'', role:u.role, reason, action:'removed', by:S.user.id, createdAt:now() });
+    });
+    if (ok) { closeModal(); toast(`${u.username} removed`, 'ok'); }
+  },
+  async restoreUser(v){
+    const u = userById(v.id);
+    if (cloud()) { const ok = await W(async () => { await Cloud.fn('admin-users', { action:'restore', id:v.id, reason:v.reason.trim() }); await Promise.all([Cloud.load('users'), Cloud.load('removals')]); onData(); }); if (ok) { closeModal(); toast(`${u.username} restored`, 'ok'); } return; }
+    if (u.role==='member' && memberOf(u.flat)) return toast(`Flat ${u.flat} already has an active account`, 'err');
+    const ok = await W(async () => {
+      await Store.update('users', v.id, { active:true, removedAt:null, removedReason:null, removedBy:null });
+      await Store.add('removals', { userId:v.id, username:u.username, name:u.name, flat:u.flat||'', role:u.role, reason:v.reason.trim(), action:'restored', by:S.user.id, createdAt:now() });
+    });
+    if (ok) { closeModal(); toast(`${u.username} restored`, 'ok'); }
+  },
+  async settings(v){
+    const wings = v.wings.split(',').map(s => s.trim().toUpperCase()).filter(Boolean).filter(s => /^[A-Z0-9]{1,6}$/.test(s));
+    if (!wings.length) return toast('Add at least one wing (letters/numbers only)', 'err');
+    const c = { name:v.name.trim(), wings, ground: !!v.ground, floors: Math.max(1, Math.min(40, Number(v.floors)||1)), flatsPerFloor: Math.max(1, Math.min(9, Number(v.flatsPerFloor)||1)), requiredSignatures: Math.max(1, Number(v.requiredSignatures)||1), slaDays: Math.max(1, Number(v.slaDays)||3) };
+    const ok = await W(() => Store.set('config', 'society', c));
+    if (ok) { if (!wings.includes(S.wing)) S.wing = wings[0]; closeModal(); toast('Settings saved','ok'); }
+  }
+};
+
+/* ---------- event wiring ---------- */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const fn = ACT[el.dataset.act]; if (fn) fn(el.dataset, el, e);
+});
+document.addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target; const fn = FORMS[f.dataset.form]; if (!fn) return;
+  const btn = f.querySelector('button:not([type=button])'); if (btn) btn.disabled = true;
+  try { await fn(Object.fromEntries(new FormData(f)), f); } finally { if (btn && btn.isConnected) btn.disabled = false; }
+});
+document.addEventListener('change', e => {
+  const k = e.target.dataset && e.target.dataset.chg; if (k) { S[k] = e.target.value; render(); return; }
+  if (e.target.closest('#addUserForm')) {
+    const f = $('#addUserForm');
+    if (e.target.name==='wing') { const taken = new Set(S.data.users.filter(u => u.role==='member' && active(u)).map(u => u.flat)); f.flatNo.innerHTML = flatOptions(f.wing.value, taken); const first=[...f.flatNo.options].find(o=>!o.disabled); if(first) f.flatNo.value=first.value; }
+    updateAddUserForm();
+  }
+});
+document.addEventListener('input', e => { if (e.target.name==='secUser') updateAddUserForm(); });
+document.addEventListener('focusout', () => setTimeout(() => { if (S.dirty && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#main input, #main textarea'))) render(); }, 60));
+setInterval(() => render(), 30000);
+
+/* ---------- boot ---------- */
+(async function boot(){
+  render();
+  if (window.SOCIETY_CLOUD && window.supabase) { S.mode = 'cloud'; Store = Cloud; await Cloud.init(); return; }
+  let db = null, user = null;
+  if (typeof window.claude !== 'undefined' && window.claude && window.claude.use) {
+    try { db = await Promise.race([ window.claude.use('db'), new Promise(r => setTimeout(() => r(null), 8000)) ]); } catch(e){ db = null; }
+    if (db) { try { user = await window.claude.use('user'); const cw = user ? await user.can('data.write') : null; if (cw === false) S.canWrite = false; } catch(e){} }
+  }
+  if (db) { S.mode = 'live'; Store = Live; Live.init(db); }
+  else { S.mode = 'demo'; Store = Local; await Local.init(); }
+  render();
+})();
+</script>
+</body>
+</html>

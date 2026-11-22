@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.growwww.anubhuti'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.growwww.anubhuti'
+        minSdk 26
+        targetSdk 34
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+        versionName "0.1.${System.getenv('GITHUB_RUN_NUMBER') ?: '0'}"
+    }
+
+    signingConfigs {
+        // Prototype signing key, kept in the repo so every build can update the previous one.
+        // Replace with a private key (GitHub secret) before publishing on Google Play.
+        prototype {
+            storeFile file('../keystore/anubhuti-prototype.jks')
+            storePassword 'anubhuti2026'
+            keyAlias 'anubhuti'
+            keyPassword 'anubhuti2026'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.prototype
+        }
+        debug {
+            signingConfig signingConfigs.prototype
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        checkReleaseBuilds false
+        abortOnError false
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
