@@ -3,6 +3,10 @@ name: Build APK
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '.github/workflows/keep-supabase-alive.yml'
+      - 'supabase/**'
+      - '**.md'
   workflow_dispatch:
 
 permissions:
